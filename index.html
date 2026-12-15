@@ -1,16 +1,17 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Góc riêng của shaun.be — @nico_shaun.be. Những dòng viết, hình ảnh và Smokygirls."><title>shaun.be · My little world</title><style>html,body{margin:0;width:100%;height:100%;background:#e9e7f8;font-family:Arial,sans-serif}iframe{display:block;border:0;width:100%;height:100dvh}noscript{padding:24px;display:block}.opening{padding:32px 20px;text-align:center;color:#34264f}.opening a{display:inline-block;padding:12px 18px;border-radius:12px;background:#6d508e;color:white;text-decoration:none}</style></head><body><main class="opening" id="opening"><p>Đang mở góc nhỏ của shaun.be…</p><a id="direct" href="https://script.google.com/macros/s/AKfycbypBQRhSNeE2PyvB62HQfDoMrTzqaOVULZM63m9LsQXh2zJ59u5e_h8CYoxS4MV4J4a/exec">Mở shaun.be trực tiếp</a></main><script>const link=document.getElementById('direct');
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Góc riêng của shaun.be — @nico_shaun.be. Những dòng viết, hình ảnh và Smokygirls."><title>shaun.be · My little world</title><style>html,body{margin:0;width:100%;height:100%;background:#e9e7f8;font-family:Arial,sans-serif}iframe{display:block;border:0;width:100%;height:100dvh}noscript{padding:24px;display:block}.opening{padding:32px 20px;text-align:center;color:#34264f}.opening a{display:inline-block;padding:12px 18px;border-radius:12px;background:#6d508e;color:white;text-decoration:none}.opening.mobile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;font-size:13px}.opening.mobile p{display:none}.opening.mobile a{padding:7px 10px}.opening.mobile+script+iframe{height:calc(100dvh - 42px);height:calc(100svh - 42px)}</style></head><body><main class="opening" id="opening"><p>Đang mở góc nhỏ của shaun.be…</p><strong id="mobile-brand" hidden>shaun.be</strong><a id="direct" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbypBQRhSNeE2PyvB62HQfDoMrTzqaOVULZM63m9LsQXh2zJ59u5e_h8CYoxS4MV4J4a/exec">Mở shaun.be trực tiếp</a></main><script>const link=document.getElementById('direct');
 const target=new URL(link.href);
 target.search=location.search;
 target.hash=location.hash;
 link.href=target.href;
 if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(max-width: 760px)').matches||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
-  location.replace(target.href);
+  document.getElementById('opening').classList.add('mobile');
+  document.getElementById('mobile-brand').hidden=false;
 }else{
+  document.getElementById('opening').hidden=true;
+}
   const frame=document.createElement('iframe');
   frame.title='Trang cá nhân shaun.be';
   frame.allow='clipboard-write';
   frame.referrerPolicy='no-referrer';
   frame.src=target.href;
-  document.getElementById('opening').hidden=true;
-  document.body.appendChild(frame);
-}</script></body></html>
+  document.body.appendChild(frame);</script></body></html>
