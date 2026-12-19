@@ -128,12 +128,12 @@
 .post-carousel-detail{margin:14px 0;border-radius:14px;overflow:hidden}
 @media(max-width:650px){.post-carousel{margin-left:-17px;margin-right:-17px}.post-carousel-detail{margin:14px 0}}
 
-.post-photo-grid{display:grid;gap:3px;margin:0 -21px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));height:clamp(190px,52vw,390px);overflow:hidden}
+.post-photo-grid{display:grid;gap:3px;margin:0 -21px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:11 / 10;overflow:hidden}
 .post-photo-grid button{position:relative;min-width:0;min-height:0;padding:0;border:0;overflow:hidden;background:#eee8f5;cursor:pointer;grid-column:span 3;grid-row:span 3}
 .post-photo-grid button:focus-visible{outline:3px solid white;outline-offset:-5px;z-index:1}
 .post-photo-grid img{display:block;width:100%;height:100%;object-fit:cover}
-.post-photo-grid.photo-count-1{height:auto;display:block}.photo-count-1 button{display:block;width:100%}.photo-count-1 img{height:auto;max-height:min(55vh,390px);max-height:min(55svh,390px)}
-.photo-count-2 button{grid-row:span 6}.photo-count-3 button:first-child{grid-row:span 6}
+.post-photo-grid.photo-count-1{height:auto;aspect-ratio:auto;display:block}.photo-count-1 button{display:block;width:100%}.post-photo-grid.photo-count-1 img{height:auto;max-height:none;object-fit:contain}
+.post-photo-grid.photo-count-2{aspect-ratio:4 / 3}.photo-count-2 button{grid-row:span 6}.photo-count-3 button:first-child{grid-row:span 6}
 .photo-count-5 button{grid-row:span 2}.photo-count-5 button:nth-child(-n+2){grid-column:1/span 3;grid-row:span 3}.photo-count-5 button:nth-child(n+3){grid-column:4/span 3}.photo-count-5 button:nth-child(1){grid-row:1/span 3}.photo-count-5 button:nth-child(2){grid-row:4/span 3}.photo-count-5 button:nth-child(3){grid-row:1/span 2}.photo-count-5 button:nth-child(4){grid-row:3/span 2}.photo-count-5 button:nth-child(5){grid-row:5/span 2}
 .post-photo-more{position:absolute;inset:0;display:grid;place-items:center;background:#20182e99;color:#fff;font-size:clamp(22px,5vw,40px);font-weight:700}
 .post-carousel-detail{background:transparent}.post-carousel-detail .post-carousel-slide img{width:auto;max-width:100%;max-height:min(60vh,620px);max-height:min(60svh,620px);height:auto;margin-inline:auto}.post-carousel-detail .post-carousel-track{min-height:1px}
@@ -376,7 +376,7 @@ function PostPhotoGrid({images,resolve,onOpen}){
  const visible=images.slice(0,5),more=images.length-visible.length,E=ea.createElement;
  return E('div',{className:'post-photo-grid photo-count-'+visible.length,role:'group','aria-label':'Ảnh bài viết'},visible.map((id,i)=>{
   const hidden=i===visible.length-1?more:0;
-  return E('button',{type:'button',key:i,onClick:()=>onOpen(i),'aria-label':hidden?'Mở album, còn '+hidden+' ảnh':'Mở ảnh '+(i+1)},E('img',{src:resolve(id),alt:'Ảnh '+(i+1)+' trong bài viết',loading:'lazy'}),hidden>0&&E('span',{className:'post-photo-more','aria-hidden':true},'+'+hidden));
+  return E('button',{type:'button',key:i,onClick:()=>onOpen(i),'aria-label':hidden?'Mở album, còn '+hidden+' ảnh':'Mở ảnh '+(i+1)},E('img',{src:resolve(id),alt:'Ảnh '+(i+1)+' trong bài viết',loading:visible.length===1?'eager':'lazy'}),hidden>0&&E('span',{className:'post-photo-more','aria-hidden':true},'+'+hidden));
  }));
 }
 function PostPhotoCarousel({images,resolve,onOpen,detail=false,initialIndex=0}){
