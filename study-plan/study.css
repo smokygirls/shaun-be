@@ -81,19 +81,31 @@ thead { background: #f1f7ff; color: #3b557e; }
 th, td { padding: 8px; border-bottom: 1px solid #e7eef8; }
 td { vertical-align: middle; }
 tbody tr:last-child td { border-bottom: none; }
-.course-table { min-width: 285px; table-layout: fixed; font-size: .81rem; }
+.course-table { min-width: 300px; table-layout: fixed; font-size: .81rem; }
 .course-table :is(th, td) { padding: 5px 4px; }
 .course-table :is(th, td):first-child { padding-left: 8px; overflow-wrap: anywhere; }
 .course-table td:not(:first-child), .course-table th:not(:first-child) { text-align: center; white-space: nowrap; }
 .course-table th:nth-child(2) { width: 25px; }
-.course-table th:nth-child(3) { width: 33px; }
-.course-table th:nth-child(4) { width: 35px; }
+.course-table th:nth-child(3) { width: 38px; }
+.course-table th:nth-child(4) { width: 45px; }
 .course-table th:nth-child(5) { width: 38px; }
 .course-table th:nth-child(6) { width: 34px; }
 .course-table th:nth-child(7) { width: 43px; }
 .course-table input[type=checkbox] { width: 14px; height: 14px; }
 .course-table .secondary { padding: 3px 4px; border-radius: 5px; font-size: .75rem; }
 .course-table .badge { padding: 2px 3px; }
+.course-score .inline-score {
+  padding: 4px 1px;
+  border-color: var(--border);
+  border-radius: 5px;
+  background: #f7faff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.course-score .inline-score:hover { border-color: #6d8fbc; }
+.course-score .inline-score[aria-invalid="true"] { border-color: #a42642; background: #fff0f3; }
+#score-feedback { margin: 0 0 8px; color: #a42642; font-size: .83rem; }
+#score-feedback:empty { margin: 0; }
 .course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 2px; }
 .course-code { font-size: .72rem; }
 .pass-stamp { display: inline-block; padding: 0 4px; border: 1px solid #a9c9b9; border-radius: 4px; background: #eff8f3; color: #265e48; font-size: .67rem; font-weight: 750; white-space: nowrap; }

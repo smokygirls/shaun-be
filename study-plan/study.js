@@ -43,18 +43,18 @@ function loadCourses() {
   }
 }
 
-function persist(next, errorId = "form-error") {
+function persist(next, errorId = "form-error", refresh = render) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(next));
-    get("storage").textContent = "Dữ liệu lưu trên trình duyệt này.";
-    courses = next;
-    render();
-    return true;
   } catch {
     get("storage").textContent = "Trình duyệt chưa lưu được thay đổi.";
     get(errorId).textContent = "Chưa lưu được. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt và thử lại.";
     return false;
   }
+  get("storage").textContent = "Dữ liệu lưu trên trình duyệt này.";
+  courses = next;
+  refresh?.();
+  return true;
 }
 
 function grade(score) {
@@ -95,12 +95,9 @@ const termName = term => /^\d+$/.test(term) ? `Học kỳ ${term}` : term;
 const normalize = value => value.toLocaleLowerCase("vi").normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/đ/g, "d");
 const termSort = (a, b) => a.localeCompare(b, "vi", { numeric: true });
 
-function courseRow(course) {
-  const row = element("tr");
-  const name = element("td", course.title);
+function renderCourseGrade(course, courseMeta, result, points) {
   const extra = course.included ? course.code : `${course.code} · ngoài tích lũy`;
-  const courseMeta = element("div", undefined, "course-meta");
-  courseMeta.append(element("small", extra, "course-code"));
+  courseMeta.replaceChildren(element("small", extra, "course-code"));
   if (course.result === "pass") {
     courseMeta.append(element("span", "✓ Miễn học / Đạt", "pass-stamp pass-stamp-credit"));
   } else if (course.score !== null && course.score >= 4) {
@@ -111,6 +108,63 @@ function courseRow(course) {
     stamp.append(mouse, "Giỏi lắm!");
     courseMeta.append(stamp);
   }
+  const converted = course.score === null ? null : grade(course.score);
+  const letter = course.result === "pass" ? "PASS" : converted?.[2] ?? "—";
+  result.replaceChildren(element("span", letter, letter === "F" ? "badge fail" : letter === "PASS" ? "badge pass" : "badge"));
+  points.textContent = format(converted?.[3] ?? null, 1);
+}
+
+function editScore(course, onSaved) {
+  const input = element("input", undefined, "inline-score");
+  const feedback = get("score-feedback");
+  input.inputMode = "decimal";
+  input.autocomplete = "off";
+  input.maxLength = 5;
+  input.placeholder = "—";
+  input.setAttribute("aria-label", `Điểm hệ 10 của ${course.title}`);
+  input.value = course.score?.toFixed(1) ?? "";
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("input", () => {
+    if (input.hasAttribute("aria-invalid")) feedback.textContent = "";
+    input.removeAttribute("aria-invalid");
+  });
+  input.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") {
+      input.value = courses.find(item => item.id === course.id)?.score?.toFixed(1) ?? "";
+      event.preventDefault();
+      input.blur();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      input.blur();
+    }
+  });
+  input.addEventListener("blur", () => {
+    const current = courses.find(item => item.id === course.id);
+    if (!current || current.result === "pass") return;
+    feedback.textContent = "";
+    const value = input.value.trim();
+    const score = value ? Number(value.replace(",", ".")) : null;
+    if (score !== null && (!/^\d{1,2}([.,]\d)?$/.test(value) || score > 10)) {
+      input.setAttribute("aria-invalid", "true");
+      feedback.textContent = `${course.title}: nhập điểm từ 0 đến 10, tối đa một chữ số thập phân.`;
+      return;
+    }
+    const updated = { ...current, score };
+    if (score !== current.score) {
+      const next = courses.map(item => item.id === current.id ? updated : item);
+      if (!persist(next, "score-feedback", () => onSaved(updated))) return;
+    }
+    input.removeAttribute("aria-invalid");
+    input.value = score?.toFixed(1) ?? "";
+  });
+  return input;
+}
+
+function courseRow(course, updateTerm) {
+  const row = element("tr");
+  const name = element("td", course.title);
+  const courseMeta = element("div", undefined, "course-meta");
   name.append(courseMeta);
   const status = element("td");
   const check = element("input");
@@ -119,35 +173,47 @@ function courseRow(course) {
   check.setAttribute("aria-label", `Hoàn thành ${course.title}`);
   check.addEventListener("change", () => {
     const next = courses.map(item => item.id === course.id ? { ...item, done: check.checked } : item);
-    if (!persist(next)) {
-      check.checked = course.done;
+    if (!persist(next, "score-feedback", null)) {
+      check.checked = !check.checked;
       return;
     }
-    document.getElementById(check.id)?.focus();
   });
-  check.id = `done-${course.id}`;
   status.append(check);
   const result = element("td");
-  const converted = course.score === null ? null : grade(course.score);
-  const letter = course.result === "pass" ? "PASS" : converted?.[2] ?? "—";
-  result.append(element("span", letter, letter === "F" ? "badge fail" : letter === "PASS" ? "badge pass" : "badge"));
+  const points = element("td");
+  renderCourseGrade(course, courseMeta, result, points);
+  const scoreCell = element("td", undefined, "course-score");
+  if (course.result === "pass") {
+    scoreCell.textContent = "—";
+  } else {
+    scoreCell.append(editScore(course, updated => {
+      renderCourseGrade(updated, courseMeta, result, points);
+      updateTerm();
+      renderTotals();
+    }));
+  }
   const editCell = element("td");
   const edit = element("button", "Sửa", "secondary");
   edit.type = "button";
   edit.setAttribute("aria-label", `Sửa ${course.title}`);
-  edit.addEventListener("click", () => openEditor(course));
+  edit.addEventListener("click", () => openEditor(courses.find(item => item.id === course.id)));
   editCell.append(edit);
-  row.append(name, element("td", course.credits), status, element("td", format(course.score, 1)),
-    result, element("td", format(converted?.[3] ?? null, 1)), editCell);
+  row.append(name, element("td", course.credits), status, scoreCell, result, points, editCell);
   return row;
 }
 
-function renderTerm(term, rows, allRows, title = termName(term)) {
-  const termGpa = calculate(allRows);
-  const termCredits = allRows.reduce((sum, course) => sum + course.credits, 0);
+function renderTerm(term, rows, title = termName(term)) {
   const section = element("section", undefined, "term");
   const heading = element("div", undefined, "term-head");
-  heading.append(element("h4", title), element("span", `${termCredits} TC · GPA kỳ ${format(termGpa.gpa4, 1)} · Hệ 10 ${format(termGpa.gpa10, 2)}`));
+  const summary = element("span");
+  function updateTerm() {
+    const allRows = courses.filter(course => course.term === term);
+    const termGpa = calculate(allRows);
+    const termCredits = allRows.reduce((sum, course) => sum + course.credits, 0);
+    summary.textContent = `${termCredits} TC · GPA kỳ ${format(termGpa.gpa4, 1)} · Hệ 10 ${format(termGpa.gpa10, 2)}`;
+  }
+  updateTerm();
+  heading.append(element("h4", title), summary);
   const scroll = element("div", undefined, "table-scroll");
   const table = element("table", undefined, "course-table");
   table.setAttribute("aria-label", title);
@@ -157,7 +223,7 @@ function renderTerm(term, rows, allRows, title = termName(term)) {
     cell.scope = "col";
     header.append(cell);
   }
-  table.createTBody().append(...rows.map(courseRow));
+  table.createTBody().append(...rows.map(course => courseRow(course, updateTerm)));
   scroll.append(table);
   section.append(heading, scroll);
   return section;
@@ -190,12 +256,17 @@ function renderSchedule(rows) {
   }
 }
 
-function render() {
+function renderTotals() {
   const total = calculate(bestAttempts(courses.filter(course => course.included)));
   get("gpa4").textContent = format(total.gpa4, 1);
   get("gpa10").textContent = format(total.gpa10, 2);
   get("earned").textContent = total.earned;
   get("progress").value = total.earned;
+}
+
+function render() {
+  renderTotals();
+  get("score-feedback").textContent = "";
   const terms = [...new Set(courses.map(course => course.term))].sort(termSort);
   const selected = termFilter.value;
   termFilter.replaceChildren(new Option("Tất cả học kỳ", ""), ...terms.map(term => new Option(termName(term), term)));
@@ -214,11 +285,10 @@ function render() {
   for (const term of terms) {
     const rows = visibleRows.filter(course => course.term === term);
     if (rows.length === 0) continue;
-    const unfiltered = termRows.filter(course => course.term === term);
     const match = /^(\d{2})([123])$/.exec(term);
     const isSummer = match?.[2] === "3";
     const title = isSummer ? `Học kỳ phụ ${term}` : termName(term);
-    const section = renderTerm(term, rows, unfiltered, title);
+    const section = renderTerm(term, rows, title);
     if (!match || termFilter.value) {
       termList.append(section);
       continue;

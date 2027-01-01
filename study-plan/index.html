@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8f3ff">
   <title>My Study Plan · shaun.be</title>
-  <link rel="stylesheet" href="study.css?v=mickey-stamp">
-  <script src="study.js?v=mickey-stamp" defer></script>
+  <link rel="stylesheet" href="study.css?v=inline-grades">
+  <script src="study.js?v=inline-grades" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,6 +41,7 @@
           <label>Tìm môn<input id="search" type="search" placeholder="Tên hoặc mã môn"></label>
           <label>Học kỳ<select id="term-filter"></select></label>
         </div>
+        <p id="score-feedback" role="status"></p>
         <div id="terms"></div>
         <details class="notes">
           <summary>Cách tính GPA</summary>
