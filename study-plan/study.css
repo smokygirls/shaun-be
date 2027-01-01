@@ -15,7 +15,7 @@ body {
   margin: 0;
   background:
     linear-gradient(105deg, #e5eeffaf, #f0f5ffe8 48%, #e6efffbd) center / cover fixed,
-    url("main-street.webp") center 45% / cover no-repeat fixed,
+    url("monsters-campus.webp") center 45% / cover no-repeat fixed,
     #edf5ff;
 }
 [hidden] { display: none !important; }
@@ -47,7 +47,7 @@ main { padding-block: 26px 52px; }
   padding: clamp(26px, 5vw, 64px);
   border: 1px solid #5972a8;
   border-radius: 26px;
-  background: linear-gradient(110deg, #15264b 38%, #142449 55%, #020813 90%);
+  background: #192835;
   box-shadow: 0 15px 38px #263d7825;
 }
 .hero::after {
@@ -68,11 +68,11 @@ main { padding-block: 26px 52px; }
   z-index: -1;
   pointer-events: none;
   inset: 0 0 0 auto;
-  width: 64%;
+  width: 73%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 57%);
   background:
-    linear-gradient(90deg, #15264b, #142449b8 28%, #0d1a3e14 67%, #12264a2b),
-    url("cinderella-castle.webp") right 13% center / auto 110% no-repeat,
-    linear-gradient(95deg, #15264b 20%, #000 55%);
+    linear-gradient(180deg, #19283529, #19283506 50%, #19283539),
+    url("monsters-library.webp") right 45% / cover no-repeat;
 }
 .stats { margin: 16px 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stats article, .courses, .side-card { background: var(--card); border: 1px solid var(--border); border-radius: 17px; }
@@ -129,7 +129,7 @@ aside { display: grid; gap: 14px; }
   border-radius: 9px;
   background:
     linear-gradient(90deg, #f5faff 12%, #f5faffed 55%, #e3efff7d),
-    url("main-street.webp") center 44% / cover no-repeat;
+    url("monsters-campus.webp") center 44% / cover no-repeat;
 }
 .schedule-card:has(#schedule > .muted:only-child) #schedule p { max-width: 19ch; margin: 0; color: #304e77; }
 .period-card h2 { background: linear-gradient(110deg, #e2f1f8, #eff6fc); }
@@ -294,10 +294,10 @@ legend { font-size: .9rem; font-weight: 700; }
   .hero::after { inset: 7px; border-radius: 12px; }
   .sky {
     width: 100%;
+    mask-image: linear-gradient(180deg, transparent 8%, #000 72%);
     background:
-      linear-gradient(164deg, #15264b 12%, #15264bd9 31%, #15264b1a 66%),
-      url("cinderella-castle.webp") right bottom / auto 96% no-repeat,
-      #071122;
+      linear-gradient(180deg, #192835b8, #19283508 70%),
+      url("monsters-library.webp") right bottom / cover no-repeat;
   }
   .stats { gap: 5px; }
   .stats article { padding: 8px; border-radius: 9px; }
