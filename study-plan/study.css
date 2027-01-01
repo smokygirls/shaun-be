@@ -14,9 +14,9 @@
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 8% 18%, #dce8ff 0, transparent 29rem),
-    radial-gradient(circle at 100% 35%, #e4e5ff 0, transparent 36rem),
-    linear-gradient(180deg, #f4f7ff, #edf5ff);
+    linear-gradient(105deg, #e5eeffaf, #f0f5ffe8 48%, #e6efffbd) center / cover fixed,
+    url("main-street.webp") center 45% / cover no-repeat fixed,
+    #edf5ff;
 }
 [hidden] { display: none !important; }
 .wrap { width: min(1210px, calc(100% - 48px)); margin-inline: auto; }
@@ -47,7 +47,7 @@ main { padding-block: 26px 52px; }
   padding: clamp(26px, 5vw, 64px);
   border: 1px solid #5972a8;
   border-radius: 26px;
-  background: linear-gradient(115deg, #15264b, #243c72 60%, #536aaf);
+  background: linear-gradient(110deg, #15264b 38%, #142449 55%, #020813 90%);
   box-shadow: 0 15px 38px #263d7825;
 }
 .hero::after {
@@ -68,11 +68,11 @@ main { padding-block: 26px 52px; }
   z-index: -1;
   pointer-events: none;
   inset: 0 0 0 auto;
-  width: 62%;
+  width: 64%;
   background:
-    linear-gradient(90deg, #203765, #23396d35 38%, transparent 58%),
-    url("storybook.webp") right 40% / cover no-repeat,
-    radial-gradient(ellipse at 72% 52%, #a9bff5, #526cb5 42%, #23396d 75%);
+    linear-gradient(90deg, #15264b, #142449b8 28%, #0d1a3e14 67%, #12264a2b),
+    url("cinderella-castle.webp") right 13% center / auto 110% no-repeat,
+    linear-gradient(95deg, #15264b 20%, #000 55%);
 }
 .stats { margin: 16px 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stats article, .courses, .side-card { background: var(--card); border: 1px solid var(--border); border-radius: 17px; }
@@ -120,6 +120,18 @@ aside { display: grid; gap: 14px; }
   border-bottom: 1px solid var(--border);
 }
 .schedule-card h2 { background: linear-gradient(110deg, #e0efff, #f3f9ff); }
+.schedule-card:has(#schedule > .muted:only-child) #schedule {
+  display: flex;
+  align-items: center;
+  min-height: 108px;
+  padding: 9px 12px;
+  border: 1px solid #d6e3f6;
+  border-radius: 9px;
+  background:
+    linear-gradient(90deg, #f5faff 12%, #f5faffed 55%, #e3efff7d),
+    url("main-street.webp") center 44% / cover no-repeat;
+}
+.schedule-card:has(#schedule > .muted:only-child) #schedule p { max-width: 19ch; margin: 0; color: #304e77; }
 .period-card h2 { background: linear-gradient(110deg, #e2f1f8, #eff6fc); }
 .heading-icon {
   display: inline-grid;
@@ -237,6 +249,16 @@ tbody tr:last-child td { border-bottom: none; }
 .grade-card .reference tr:last-child td:nth-child(2) { color: #a42642; background: #fff0f3; }
 .period-card .reference td:first-child { font-weight: 700; color: #2c587c; }
 .period-card .reference tr:is(:nth-child(7), :nth-child(13)) td { border-top: 2px solid #dbe8f7; }
+.photo-credits {
+  width: fit-content;
+  margin-top: 16px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8fbfff0;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.65;
+}
 .notes { margin-top: 15px; padding: 10px 0 0; border-top: 1px solid var(--border); }
 .notes summary { font-size: .9rem; }
 .storage { margin-bottom: 0; }
@@ -259,12 +281,24 @@ legend { font-size: .9rem; font-weight: 700; }
   aside { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); align-items: start; }
 }
 @media (max-width: 480px) {
+  body {
+    background-size: auto 760px;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+  }
   .wrap { width: calc(100% - 24px); }
   .navigation a { padding: 7px; font-size: .78rem; }
   main { padding-top: 14px; }
   .hero { min-height: 265px; align-items: start; border-radius: 17px; }
   .hero::after { inset: 7px; border-radius: 12px; }
-  .sky { width: 100%; background-position: center, right center, center; background-image: linear-gradient(170deg, #17294fc9 25%, transparent 73%), url("storybook.webp"), radial-gradient(ellipse at 80% 68%, #9db4ed, #263d76 73%); }
+  .sky {
+    width: 100%;
+    background:
+      linear-gradient(164deg, #15264b 12%, #15264bd9 31%, #15264b1a 66%),
+      url("cinderella-castle.webp") right bottom / auto 96% no-repeat,
+      #071122;
+  }
   .stats { gap: 5px; }
   .stats article { padding: 8px; border-radius: 9px; }
   .stats p { font-size: .68rem; }
