@@ -99,7 +99,14 @@ function courseRow(course) {
   const row = element("tr");
   const name = element("td", course.title);
   const extra = course.included ? course.code : `${course.code} · ngoài tích lũy`;
-  name.append(element("small", extra, "course-code"));
+  const courseMeta = element("div", undefined, "course-meta");
+  courseMeta.append(element("small", extra, "course-code"));
+  if (course.result === "pass") {
+    courseMeta.append(element("span", "✓ Miễn học / Đạt", "pass-stamp pass-stamp-credit"));
+  } else if (course.score !== null && course.score >= 4) {
+    courseMeta.append(element("span", "✦ Qua môn!", "pass-stamp"));
+  }
+  name.append(courseMeta);
   const status = element("td");
   const check = element("input");
   check.type = "checkbox";
@@ -128,6 +135,27 @@ function courseRow(course) {
   row.append(name, element("td", course.credits), status, element("td", format(course.score, 1)),
     result, element("td", format(converted?.[3] ?? null, 1)), editCell);
   return row;
+}
+
+function renderTerm(term, rows, allRows, title = termName(term)) {
+  const termGpa = calculate(allRows);
+  const termCredits = allRows.reduce((sum, course) => sum + course.credits, 0);
+  const section = element("section", undefined, "term");
+  const heading = element("div", undefined, "term-head");
+  heading.append(element("h4", title), element("span", `${termCredits} TC · GPA kỳ ${format(termGpa.gpa4, 1)} · Hệ 10 ${format(termGpa.gpa10, 2)}`));
+  const scroll = element("div", undefined, "table-scroll");
+  const table = element("table", undefined, "course-table");
+  table.setAttribute("aria-label", title);
+  const header = table.createTHead().insertRow();
+  for (const label of ["Môn học", "TC", "Xong", "Điểm", "Chữ", "Hệ 4", "Sửa"]) {
+    const cell = element("th", label);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  table.createTBody().append(...rows.map(courseRow));
+  scroll.append(table);
+  section.append(heading, scroll);
+  return section;
 }
 
 function renderSchedule(rows) {
@@ -177,28 +205,32 @@ function render() {
   if (!visibleRows.length) {
     termList.append(element("p", courses.length ? "Không tìm thấy môn phù hợp." : "Kế hoạch còn trống. Bấm Thêm môn để bắt đầu.", "empty"));
   }
+  const years = new Map();
   for (const term of terms) {
     const rows = visibleRows.filter(course => course.term === term);
     if (rows.length === 0) continue;
     const unfiltered = termRows.filter(course => course.term === term);
-    const termGpa = calculate(unfiltered);
-    const termCredits = unfiltered.reduce((sum, course) => sum + course.credits, 0);
-    const section = element("section", undefined, "term");
-    const heading = element("div", undefined, "term-head");
-    heading.append(element("h3", termName(term)), element("span", `${termCredits} TC · GPA kỳ ${format(termGpa.gpa4, 1)} · Hệ 10 ${format(termGpa.gpa10, 2)}`));
-    const scroll = element("div", undefined, "table-scroll");
-    const table = element("table", undefined, "course-table");
-    table.setAttribute("aria-label", termName(term));
-    const header = table.createTHead().insertRow();
-    for (const label of ["Môn học", "TC", "Xong", "Điểm", "Chữ", "Hệ 4", "Sửa"]) {
-      const cell = element("th", label);
-      cell.scope = "col";
-      header.append(cell);
+    const match = /^(\d{2})([123])$/.exec(term);
+    const isSummer = match?.[2] === "3";
+    const title = isSummer ? `Học kỳ phụ ${term}` : termName(term);
+    const section = renderTerm(term, rows, unfiltered, title);
+    if (!match || termFilter.value) {
+      termList.append(section);
+      continue;
     }
-    table.createTBody().append(...rows.map(courseRow));
-    scroll.append(table);
-    section.append(heading, scroll);
-    termList.append(section);
+    const year = 2000 + Number(match[1]);
+    if (!years.has(year)) {
+      const group = element("section", undefined, "academic-year");
+      const grid = element("div", undefined, "semester-grid");
+      const first = element("div", undefined, "semester-column");
+      const second = element("div", undefined, "semester-column");
+      grid.append(first, second);
+      group.append(element("h3", `Năm học ${year}–${year + 1}`), grid);
+      termList.append(group);
+      years.set(year, { first, second });
+    }
+    const { first, second } = years.get(year);
+    (match[2] === "1" ? first : second).append(section);
   }
   renderSchedule(termRows);
 }

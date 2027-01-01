@@ -50,6 +50,7 @@ main { padding-block: 26px 52px; }
 progress { display: block; width: 100%; height: 7px; accent-color: #547db8; }
 .layout { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(235px, 1fr); gap: 16px; align-items: start; }
 .courses, .side-card { padding: 17px; min-width: 0; }
+.courses { container: courses / inline-size; }
 aside { display: grid; gap: 14px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 h2, summary { margin: 0; font-size: 1.08rem; font-weight: 750; }
@@ -64,20 +65,39 @@ summary { cursor: pointer; }
 label { display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: .83rem; font-weight: 650; }
 input:not([type=checkbox]), select, textarea { min-width: 0; width: 100%; padding: 8px 9px; border: 1px solid #c7d9ef; border-radius: 8px; background: white; color: var(--ink); }
 input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: #3460a2; }
-.term { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.academic-year { margin-bottom: 17px; }
+.academic-year > h3 { margin: 0 0 6px; color: var(--accent); font-size: .94rem; }
+.semester-grid, .semester-column { display: grid; min-width: 0; gap: 9px; align-content: start; }
+.semester-column:empty { display: none; }
+.term { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+#terms > .term { margin-bottom: 9px; }
 .term-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 12px; padding: 10px 12px; background: #dbeaff; }
-.term-head h3, .day h3 { margin: 0; font-size: .93rem; }
+.term-head h4, .day h3 { margin: 0; font-size: .9rem; }
 .term-head span, .course-code, .muted, .storage, .notes p { color: var(--muted); font-size: .83rem; }
+.term-head span { font-size: .74rem; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .86rem; text-align: left; }
 thead { background: #f1f7ff; color: #3b557e; }
 th, td { padding: 8px; border-bottom: 1px solid #e7eef8; }
 td { vertical-align: middle; }
 tbody tr:last-child td { border-bottom: none; }
-.course-table { min-width: 480px; }
+.course-table { min-width: 285px; table-layout: fixed; font-size: .81rem; }
+.course-table :is(th, td) { padding: 5px 4px; }
+.course-table :is(th, td):first-child { padding-left: 8px; overflow-wrap: anywhere; }
 .course-table td:not(:first-child), .course-table th:not(:first-child) { text-align: center; white-space: nowrap; }
-.course-table td:first-child { min-width: 120px; }
-.course-code { display: block; margin-top: 2px; }
+.course-table th:nth-child(2) { width: 25px; }
+.course-table th:nth-child(3) { width: 33px; }
+.course-table th:nth-child(4) { width: 35px; }
+.course-table th:nth-child(5) { width: 38px; }
+.course-table th:nth-child(6) { width: 34px; }
+.course-table th:nth-child(7) { width: 43px; }
+.course-table input[type=checkbox] { width: 14px; height: 14px; }
+.course-table .secondary { padding: 3px 4px; border-radius: 5px; font-size: .75rem; }
+.course-table .badge { padding: 2px 3px; }
+.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 2px; }
+.course-code { font-size: .72rem; }
+.pass-stamp { display: inline-block; padding: 0 4px; border: 1px solid #a9c9b9; border-radius: 4px; background: #eff8f3; color: #265e48; font-size: .67rem; font-weight: 750; white-space: nowrap; }
+.pass-stamp-credit { border-color: #bbd0ed; background: #edf5ff; color: #2c5289; }
 .badge { color: #2c5289; background: #edf5ff; padding: 3px 6px; border-radius: 6px; font-weight: 700; }
 .badge.fail { color: #a42642; background: #fff0f3; }
 .badge.pass { color: #1c6456; background: #eaf8f3; }
@@ -99,7 +119,11 @@ legend { font-size: .9rem; font-weight: 700; }
 .meeting { display: grid; grid-template-columns: 1fr .7fr .7fr 1.1fr auto; align-items: end; gap: 6px; margin-bottom: 9px; }
 .form-actions { display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px; }
 #form-error, #import-error { color: #a42642; font-size: .85rem; }
-@media (max-width: 775px) {
+@container courses (min-width: 635px) {
+  .semester-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .semester-column:empty { display: block; }
+}
+@media (max-width: 1080px) {
   .layout { grid-template-columns: 1fr; }
   aside { grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); align-items: start; }
 }
