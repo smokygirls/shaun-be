@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f3ff">
+  <title>My Study Plan · shaun.be</title>
+  <link rel="stylesheet" href="study.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Shaun Bé">
+      <a class="brand" href="../"><i class="mouse" aria-hidden="true"></i> shaun.be</a>
+      <div><a href="../#career">Career Path</a><a href="./" aria-current="page">My Study Plan</a></div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Bách Khoa TP.HCM</p>
+        <h1 id="page-title">My Study Plan</h1>
+        <p>Học phần, điểm số và thời khóa biểu của m.</p>
+      </div>
+      <div class="sky" aria-hidden="true"><i class="moon mouse"></i><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+    </section>
+
+    <section class="stats" aria-label="Kết quả tích lũy" aria-live="polite">
+      <article><p>GPA tích lũy · hệ 4</p><strong id="gpa4">—</strong><span> / 4.0</span></article>
+      <article><p>Điểm tích lũy · hệ 10</p><strong id="gpa10">—</strong><span> / 10</span></article>
+      <article><p>Tín chỉ tích lũy</p><strong id="earned">0</strong><span> / 130</span><progress id="progress" value="0" max="130" aria-label="Tiến độ tín chỉ"></progress></article>
+    </section>
+
+    <div class="layout">
+      <section class="courses" aria-labelledby="courses-heading">
+        <div class="section-head">
+          <div><h2 id="courses-heading">Học phần</h2><p id="course-count"></p></div>
+          <div class="course-actions"><button class="secondary" id="open-import" type="button">Dán danh sách</button><button class="primary" id="add-course" type="button">＋ Thêm môn</button></div>
+        </div>
+        <div class="filters">
+          <label>Tìm môn<input id="search" type="search" placeholder="Tên hoặc mã môn"></label>
+          <label>Học kỳ<select id="term-filter"></select></label>
+        </div>
+        <div id="terms"></div>
+        <details class="notes">
+          <summary>Cách tính GPA</summary>
+          <p>Điểm trung bình có trọng số theo số tín chỉ. Điểm hệ 4 được quy đổi cho từng môn trước khi lấy trung bình. GPA tích lũy lấy lần có điểm cao nhất theo mã môn. Điểm F tính 0 hệ 4 và chưa tích lũy tín chỉ. Môn PASS hoặc miễn học được cộng tín chỉ nếu thuộc chương trình. Ô điểm trống chưa tham gia tính.</p>
+          <p>Dùng ô “Tính vào tích lũy” để điều chỉnh các môn ngoài chương trình hoặc tự chọn dư theo cách MyBK ghi nhận. <a href="https://mybk.hcmut.edu.vn/bksi/en/blog/danh-gia-ket-qua-hoc-tap" target="_blank" rel="noopener">Hướng dẫn MyBK ↗</a></p>
+        </details>
+        <p class="storage" id="storage" role="status">Dữ liệu lưu trên trình duyệt này.</p>
+      </section>
+
+      <aside aria-label="Lịch học và thang điểm">
+        <section class="side-card" aria-labelledby="schedule-heading">
+          <h2 id="schedule-heading">Thời khóa biểu</h2>
+          <div id="schedule"></div>
+        </section>
+        <details class="side-card" open>
+          <summary>Thang điểm học phần</summary>
+          <table class="reference">
+            <thead><tr><th scope="col">Hệ 10</th><th scope="col">Điểm chữ</th><th scope="col">Hệ 4</th></tr></thead>
+            <tbody id="grade-scale"></tbody>
+          </table>
+        </details>
+        <details class="side-card">
+          <summary>Giờ các tiết học</summary>
+          <table class="reference">
+            <thead><tr><th scope="col">Tiết</th><th scope="col">Giờ học</th></tr></thead>
+            <tbody id="periods"></tbody>
+          </table>
+          <p class="muted">Khung giờ tham khảo. <a href="https://yourcampus.io/hoc-dai-hoc/tiet-hoc-gio-hoc-cac-truong/" target="_blank" rel="noopener">Nguồn ↗</a> · <a href="https://mybk.hcmut.edu.vn/app" target="_blank" rel="noopener">MyBK ↗</a></p>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="course-dialog" aria-labelledby="dialog-title">
+    <form id="course-form">
+      <div class="section-head"><h2 id="dialog-title">Thêm môn</h2><button type="button" id="close-dialog" class="icon-button" aria-label="Đóng">×</button></div>
+      <div class="form-grid">
+        <label class="wide">Tên môn<input name="title" required maxlength="120"></label>
+        <label>Mã môn<input name="code" required maxlength="24" placeholder="VD: MT1005"></label>
+        <label>Tín chỉ<input name="credits" type="number" min="0" max="30" step="1" required value="3"></label>
+        <label>Học kỳ<input name="term" list="term-options" required maxlength="32" placeholder="VD: 262"><datalist id="term-options"></datalist></label>
+        <label>Kết quả<select name="result"><option value="graded">Điểm số / chờ điểm</option><option value="pass">PASS / miễn học</option></select></label>
+        <label>Điểm hệ 10<input name="score" type="number" min="0" max="10" step="0.1" placeholder="VD: 7.5"></label>
+        <div class="checks"><label><input name="done" type="checkbox"> Đánh dấu hoàn thành</label><label><input name="included" type="checkbox" checked> Tính vào tích lũy</label></div>
+      </div>
+      <fieldset>
+        <legend>Lịch học</legend>
+        <div id="meetings"></div>
+        <button id="add-meeting" type="button" class="secondary">＋ Thêm buổi học</button>
+      </fieldset>
+      <p id="form-error" role="alert"></p>
+      <div class="form-actions">
+        <button id="remove-course" class="danger" type="button" hidden>Xóa môn</button>
+        <span></span><button type="button" class="secondary" id="cancel">Hủy</button><button class="primary" type="submit">Lưu môn</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="section-head"><h2 id="import-title">Dán danh sách môn</h2><button type="button" id="cancel-import" class="icon-button" aria-label="Đóng">×</button></div>
+      <label>Học kỳ, mã môn, tín chỉ, điểm, tên môn
+        <textarea id="import-data" rows="8" required spellcheck="false" placeholder="Dán 5 cột từ Excel hoặc Google Sheets, mỗi môn một dòng."></textarea>
+      </label>
+      <p class="muted">Để trống ô điểm nếu đang chờ điểm, hoặc nhập PASS nếu được miễn. Môn trùng mã trong cùng kỳ sẽ được bỏ qua.</p>
+      <p id="import-error" role="alert"></p>
+      <button class="primary" type="submit">Thêm vào kế hoạch</button>
+    </form>
+  </dialog>
+  <template id="meeting-template">
+    <div class="meeting">
+      <label>Thứ<select name="day"><option value="2">Thứ 2</option><option value="3">Thứ 3</option><option value="4">Thứ 4</option><option value="5">Thứ 5</option><option value="6">Thứ 6</option><option value="7">Thứ 7</option><option value="8">Chủ nhật</option></select></label>
+      <label>Từ tiết<select name="start"></select></label>
+      <label>Đến tiết<select name="end"></select></label>
+      <label>Phòng<input name="room" maxlength="35" placeholder="VD: H1-201"></label>
+      <button type="button" class="icon-button remove-meeting" aria-label="Xóa buổi học">×</button>
+    </div>
+  </template>
+</body>
+</html>
