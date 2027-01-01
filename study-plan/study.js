@@ -22,6 +22,12 @@ const fields = form.elements;
 const termFilter = get("term-filter");
 const search = get("search");
 const meetings = get("meetings");
+if (!get("score-feedback")) {
+  const message = element("p");
+  message.id = "score-feedback";
+  message.setAttribute("role", "status");
+  get("terms").before(message);
+}
 let editingId = null;
 let courses = loadCourses();
 

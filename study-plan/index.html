@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8f3ff">
   <title>My Study Plan · shaun.be</title>
-  <link rel="stylesheet" href="study.css?v=inline-grades">
-  <script src="study.js?v=inline-grades" defer></script>
+  <link rel="stylesheet" href="study.css?v=storybook">
+  <script src="study.js?v=storybook" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,12 +17,12 @@
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">Bách Khoa TP.HCM</p>
         <h1 id="page-title">My Study Plan</h1>
         <p>Học phần, điểm số và thời khóa biểu của m.</p>
       </div>
-      <div class="sky" aria-hidden="true"><i class="moon mouse"></i><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+      <div class="sky" aria-hidden="true"></div>
     </section>
 
     <section class="stats" aria-label="Kết quả tích lũy" aria-live="polite">
@@ -34,7 +34,7 @@
     <div class="layout">
       <section class="courses" aria-labelledby="courses-heading">
         <div class="section-head">
-          <div><h2 id="courses-heading">Học phần</h2><p id="course-count"></p></div>
+          <div><h2 id="courses-heading"><span class="heading-icon" aria-hidden="true">✦</span> Học phần</h2><p id="course-count"></p></div>
           <div class="course-actions"><button class="secondary" id="open-import" type="button">Dán danh sách</button><button class="primary" id="add-course" type="button">＋ Thêm môn</button></div>
         </div>
         <div class="filters">
@@ -52,25 +52,25 @@
       </section>
 
       <aside aria-label="Lịch học và thang điểm">
-        <section class="side-card" aria-labelledby="schedule-heading">
-          <h2 id="schedule-heading">Thời khóa biểu</h2>
+        <section class="side-card schedule-card" aria-labelledby="schedule-heading">
+          <h2 id="schedule-heading"><span class="heading-icon" aria-hidden="true">▦</span> Thời khóa biểu</h2>
           <div id="schedule"></div>
         </section>
-        <details class="side-card" open>
-          <summary>Thang điểm học phần</summary>
-          <table class="reference">
+        <section class="side-card grade-card" aria-labelledby="grade-heading">
+          <h2 id="grade-heading"><span class="heading-icon" aria-hidden="true">✦</span> Thang điểm học phần</h2>
+          <table class="reference" aria-labelledby="grade-heading">
             <thead><tr><th scope="col">Hệ 10</th><th scope="col">Điểm chữ</th><th scope="col">Hệ 4</th></tr></thead>
             <tbody id="grade-scale"></tbody>
           </table>
-        </details>
-        <details class="side-card">
-          <summary>Giờ các tiết học</summary>
-          <table class="reference">
+        </section>
+        <section class="side-card period-card" aria-labelledby="period-heading">
+          <h2 id="period-heading"><span class="heading-icon" aria-hidden="true">◷</span> Giờ các tiết học</h2>
+          <table class="reference" aria-labelledby="period-heading">
             <thead><tr><th scope="col">Tiết</th><th scope="col">Giờ học</th></tr></thead>
             <tbody id="periods"></tbody>
           </table>
           <p class="muted">Khung giờ tham khảo. <a href="https://yourcampus.io/hoc-dai-hoc/tiet-hoc-gio-hoc-cac-truong/" target="_blank" rel="noopener">Nguồn ↗</a> · <a href="https://mybk.hcmut.edu.vn/app" target="_blank" rel="noopener">MyBK ↗</a></p>
-        </details>
+        </section>
       </aside>
     </div>
   </main>
