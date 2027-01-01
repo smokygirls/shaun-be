@@ -97,6 +97,23 @@ tbody tr:last-child td { border-bottom: none; }
 .course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 2px; }
 .course-code { font-size: .72rem; }
 .pass-stamp { display: inline-block; padding: 0 4px; border: 1px solid #a9c9b9; border-radius: 4px; background: #eff8f3; color: #265e48; font-size: .67rem; font-weight: 750; white-space: nowrap; }
+.pass-stamp-mickey {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 5px;
+  border: 1px dashed #b63843;
+  border-radius: 5px;
+  background: #fff2f1;
+  color: #aa2837;
+  letter-spacing: .01em;
+}
+.pass-stamp-mickey .mouse {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  margin: 2px 1px 0;
+}
 .pass-stamp-credit { border-color: #bbd0ed; background: #edf5ff; color: #2c5289; }
 .badge { color: #2c5289; background: #edf5ff; padding: 3px 6px; border-radius: 6px; font-weight: 700; }
 .badge.fail { color: #a42642; background: #fff0f3; }

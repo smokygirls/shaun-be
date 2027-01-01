@@ -104,7 +104,12 @@ function courseRow(course) {
   if (course.result === "pass") {
     courseMeta.append(element("span", "✓ Miễn học / Đạt", "pass-stamp pass-stamp-credit"));
   } else if (course.score !== null && course.score >= 4) {
-    courseMeta.append(element("span", "✦ Qua môn!", "pass-stamp"));
+    const stamp = element("span", undefined, "pass-stamp pass-stamp-mickey");
+    const mouse = element("i", undefined, "mouse");
+    mouse.setAttribute("aria-hidden", "true");
+    stamp.title = "Mickey khen m qua môn!";
+    stamp.append(mouse, "Giỏi lắm!");
+    courseMeta.append(stamp);
   }
   name.append(courseMeta);
   const status = element("td");
